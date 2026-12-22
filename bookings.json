@@ -36,9 +36,9 @@
     {
   "id": "b-test-nd",
   "slot_id": "mittelkreis",
-  "sponsor": "Nintendocd (Test)",
+  "sponsor": "Nintendoc (Test)",
   "logo": "logos/nd-mittelkreis-52x52.png",
-  "url": "",
+  "url": "https://www.nintendoc.ch",
   "start_date": "2026-12-22",
   "end_date": "2027-01-31",
   "status": "confirmed"
