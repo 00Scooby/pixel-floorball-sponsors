@@ -4,9 +4,9 @@
   "slots": {
     "mittelkreis": {
       "id": "b-test-nd",
-      "sponsor": "Nintendocd (Test)",
+      "sponsor": "Nintendoc (Test)",
       "logo_url": "https://00scooby.github.io/pixel-floorball-sponsors/logos/nd-mittelkreis-52x52.png",
-      "click_url": "",
+      "click_url": "https://www.nintendoc.ch",
       "width": 52,
       "height": 52,
       "start_date": "2026-12-22",
