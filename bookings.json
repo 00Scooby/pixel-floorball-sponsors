@@ -32,6 +32,16 @@
       "start_date": "2027-04-01",
       "end_date": "2027-06-30",
       "status": "confirmed"
-    }
+    },
+    {
+  "id": "b-test-nd",
+  "slot_id": "mittelkreis",
+  "sponsor": "Nintendocd (Test)",
+  "logo": "logos/nd-mittelkreis-52x52.png",
+  "url": "",
+  "start_date": "2026-12-22",
+  "end_date": "2027-01-31",
+  "status": "confirmed"
+}
   ]
 }
