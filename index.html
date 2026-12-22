@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de-CH">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pixel Floorball – Banden- und Spielfeldsponsoring</title>
+  <title>Pixel Floorball – Rink Board &amp; Court Sponsoring</title>
   <style>
     :root {
       --bg: #0b1220;
@@ -58,6 +58,49 @@
       max-width: 660px;
       color: var(--muted);
       font-size: 0.96rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .lang-btn:hover { color: var(--text); }
+
+    .lang-btn.active {
+      background: var(--surface-alt);
+      color: var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(245, 197, 66, 0.35);
+    }
+
+    .lang-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
     }
 
     .btn {
@@ -351,26 +394,32 @@
     <header>
       <div>
         <h1>Pixel Floorball Sponsoring</h1>
-        <p class="subtitle">
-          Übersicht der neun exklusiven Werbeflächen in der virtuellen Halle. Die Platzierungen laufen unabhängig von AdMob und bleiben auch bei gekaufter Werbefreiheit sichtbar.
+        <p class="subtitle" data-i18n="subtitle">
+          Overview of the nine exclusive advertising slots in the virtual arena. Placements run independently of AdMob and remain visible even when players purchase the ad-free option.
         </p>
       </div>
-      <a class="btn btn-primary" id="top-form-btn" target="_blank" rel="noopener noreferrer">Slot anfragen</a>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+        </div>
+        <a class="btn btn-primary" id="top-form-btn" target="_blank" rel="noopener noreferrer" data-i18n="cta_top">Request slot</a>
+      </div>
     </header>
 
     <div id="error-box" class="error-msg" hidden></div>
 
     <div class="summary-bar">
-      <span class="pill"><span class="dot free"></span><span id="count-free">0</span> frei</span>
-      <span class="pill"><span class="dot upcoming"></span><span id="count-upcoming">0</span> aktuell frei, reserviert</span>
-      <span class="pill"><span class="dot active"></span><span id="count-active">0</span> belegt</span>
-      <span class="updated" id="updated-label">Daten werden geladen ...</span>
+      <span class="pill"><span class="dot free"></span><span id="count-free">0</span> <span data-i18n="summary_free">free</span></span>
+      <span class="pill"><span class="dot upcoming"></span><span id="count-upcoming">0</span> <span data-i18n="summary_upcoming">free now, reserved</span></span>
+      <span class="pill"><span class="dot active"></span><span id="count-active">0</span> <span data-i18n="summary_active">booked</span></span>
+      <span class="updated" id="updated-label" data-i18n="loading">Loading data ...</span>
     </div>
 
     <section class="panel">
-      <h2>Spielfeld-Übersicht</h2>
+      <h2 data-i18n="court_title">Court Overview</h2>
       <div class="court-wrap">
-        <svg class="court" viewBox="0 0 800 396" role="img" aria-label="Spielfeld mit neun Sponsoren-Slots">
+        <svg class="court" viewBox="0 0 800 396" role="img" aria-label="Floorball court with nine sponsor slots">
           <rect x="40" y="34" width="720" height="44" rx="8" fill="#132238" stroke="#314a75" stroke-width="2" />
 
           <rect x="40" y="84" width="720" height="296" rx="34" fill="#1d5fa7" stroke="#e2eefc" stroke-width="5" />
@@ -395,22 +444,22 @@
           <g class="svg-slot" data-slot="bande_1">
             <text x="136" y="20" text-anchor="middle" font-size="12" fill="#cbd5e1" font-family="ui-monospace, monospace">bande_1 · 64x10</text>
             <rect class="slot-shape" x="56" y="44" width="160" height="24" rx="4" fill="#22c55e" stroke="#0b1220" stroke-width="2" />
-            <text class="slot-label" x="136" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#052e16">Frei</text>
+            <text class="slot-label" x="136" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#052e16">Free</text>
           </g>
           <g class="svg-slot" data-slot="bande_2">
             <text x="312" y="20" text-anchor="middle" font-size="12" fill="#cbd5e1" font-family="ui-monospace, monospace">bande_2 · 64x10</text>
             <rect class="slot-shape" x="232" y="44" width="160" height="24" rx="4" fill="#22c55e" stroke="#0b1220" stroke-width="2" />
-            <text class="slot-label" x="312" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#052e16">Frei</text>
+            <text class="slot-label" x="312" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#052e16">Free</text>
           </g>
           <g class="svg-slot" data-slot="bande_3">
             <text x="488" y="20" text-anchor="middle" font-size="12" fill="#cbd5e1" font-family="ui-monospace, monospace">bande_3 · 64x10</text>
             <rect class="slot-shape" x="408" y="44" width="160" height="24" rx="4" fill="#22c55e" stroke="#0b1220" stroke-width="2" />
-            <text class="slot-label" x="488" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#052e16">Frei</text>
+            <text class="slot-label" x="488" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#052e16">Free</text>
           </g>
           <g class="svg-slot" data-slot="bande_4">
             <text x="664" y="20" text-anchor="middle" font-size="12" fill="#cbd5e1" font-family="ui-monospace, monospace">bande_4 · 64x10</text>
             <rect class="slot-shape" x="584" y="44" width="160" height="24" rx="4" fill="#22c55e" stroke="#0b1220" stroke-width="2" />
-            <text class="slot-label" x="664" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#052e16">Frei</text>
+            <text class="slot-label" x="664" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#052e16">Free</text>
           </g>
 
           <g class="svg-slot" data-slot="ecke_links">
@@ -440,33 +489,33 @@
           </g>
         </svg>
       </div>
-      <div class="legend">Klick auf eine Fläche springt direkt zur entsprechenden Karte mit allen Terminen.</div>
+      <div class="legend" data-i18n="court_legend">Click any slot to jump directly to its card and schedule.</div>
     </section>
 
     <section class="grid" id="slots-grid"></section>
 
     <section class="panel" id="preise">
-      <h2>Einführungspreise (CHF)</h2>
-      <p class="subtitle" style="margin-bottom: 12px;">
-        Pilotpreise für den Launch von Pixel Floorball – alle Beträge sind Endpreise in CHF (keine MWST) pro Slot. Bestehende Buchungen behalten ihren vereinbarten Preis bis zum Laufzeitende.
+      <h2 data-i18n="price_title">Launch Pricing (CHF)</h2>
+      <p class="subtitle" style="margin-bottom: 12px;" data-i18n="price_subtitle">
+        Pilot launch rates for Pixel Floorball – all amounts are final prices in CHF (no VAT) per slot. Existing bookings keep their agreed price until the end of the term.
       </p>
       <div class="table-wrap">
         <table class="price-table">
           <thead>
             <tr>
-              <th>Slot</th>
-              <th class="num">Grösse (px)</th>
-              <th class="num">1 Monat</th>
-              <th class="num">3 Monate</th>
-              <th class="num">6 Monate</th>
-              <th class="num">12 Monate</th>
-              <th class="num">Ab / Mt.</th>
+              <th data-i18n="price_th_slot">Slot</th>
+              <th class="num" data-i18n="price_th_size">Size (px)</th>
+              <th class="num" data-i18n="price_th_1m">1 month</th>
+              <th class="num" data-i18n="price_th_3m">3 months</th>
+              <th class="num" data-i18n="price_th_6m">6 months</th>
+              <th class="num" data-i18n="price_th_12m">12 months</th>
+              <th class="num" data-i18n="price_th_from">From / mo</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>
-                <strong>Mittelkreis</strong>
+                <strong data-i18n="slot_mittelkreis">Center Circle</strong>
                 <span class="slot-id-sub">mittelkreis</span>
               </td>
               <td class="num">52 × 52</td>
@@ -478,7 +527,7 @@
             </tr>
             <tr>
               <td>
-                <strong>Halbfeld Links / Rechts</strong>
+                <strong data-i18n="slot_halbfeld_pair">Half-Court Left / Right</strong>
                 <span class="slot-id-sub">halbfeld_links, halbfeld_rechts</span>
               </td>
               <td class="num">48 × 20</td>
@@ -490,7 +539,7 @@
             </tr>
             <tr>
               <td>
-                <strong>Obere Bande 1–4</strong>
+                <strong data-i18n="slot_bande_all">Top Boards 1–4</strong>
                 <span class="slot-id-sub">bande_1 – bande_4</span>
               </td>
               <td class="num">64 × 10</td>
@@ -502,7 +551,7 @@
             </tr>
             <tr>
               <td>
-                <strong>Ecke Links / Rechts</strong>
+                <strong data-i18n="slot_ecke_pair">Corner Left / Right</strong>
                 <span class="slot-id-sub">ecke_links, ecke_rechts</span>
               </td>
               <td class="num">36 × 18</td>
@@ -515,50 +564,50 @@
           </tbody>
         </table>
       </div>
-      <p class="panel-note">
-        Zahlung in EUR für internationale Sponsoren auf Anfrage. Die Abrechnung erfolgt erst nach Freigabe der Anfrage und des Logos.
+      <p class="panel-note" data-i18n="price_note">
+        Payment in EUR is available on request for international sponsors. Billing only takes place after the request and logo are approved. Note: The Google request form is currently in German.
       </p>
     </section>
 
     <section class="panel">
-      <h2>Vorgaben für Banner und Logos</h2>
-      <p class="subtitle" style="margin-bottom: 12px;">
-        Das Spielfeld läuft in einem festen 384x216-Pixelbuffer. Klare Formen, starker Kontrast und der Verzicht auf weiche Schatten oder winzige Schrift sorgen für gute Lesbarkeit.
+      <h2 data-i18n="spec_title">Banner &amp; Logo Specifications</h2>
+      <p class="subtitle" style="margin-bottom: 12px;" data-i18n="spec_subtitle">
+        The court renders in a fixed 384x216 pixel buffer. Bold shapes, strong contrast, and avoiding soft shadows or tiny text ensure crisp readability.
       </p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Fläche</th>
-              <th>Anzahl</th>
-              <th>Grösse (px)</th>
-              <th>Format und Hinweis</th>
+              <th data-i18n="spec_th_area">Area</th>
+              <th data-i18n="spec_th_qty">Qty</th>
+              <th data-i18n="spec_th_size">Size (px)</th>
+              <th data-i18n="spec_th_format">Format &amp; Notes</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Obere Bande</td>
+              <td data-i18n="spec_bande_area">Top Boards</td>
               <td>4</td>
               <td>64 x 10</td>
-              <td>PNG, statisch auf der 12 px hohen oberen Bande</td>
+              <td data-i18n="spec_bande_note">PNG, static on the 12 px tall top rink board</td>
             </tr>
             <tr>
-              <td>Mittelkreis</td>
+              <td data-i18n="spec_mittelkreis_area">Center Circle</td>
               <td>1</td>
               <td>52 x 52</td>
-              <td>PNG mit transparentem Hintergrund, kreisförmig maskiert (Ecken frei halten)</td>
+              <td data-i18n="spec_mittelkreis_note">PNG with transparent background, circular mask (keep corners clear)</td>
             </tr>
             <tr>
-              <td>Halbfeld-Sticker</td>
+              <td data-i18n="spec_halbfeld_area">Half-Court Stickers</td>
               <td>2</td>
               <td>48 x 20</td>
-              <td>PNG, idealerweise mit transparentem Hintergrund</td>
+              <td data-i18n="spec_halbfeld_note">PNG, transparent background recommended</td>
             </tr>
             <tr>
-              <td>Eck-Slots</td>
+              <td data-i18n="spec_ecke_area">Corner Slots</td>
               <td>2</td>
               <td>36 x 18</td>
-              <td>PNG, idealerweise mit transparentem Hintergrund</td>
+              <td data-i18n="spec_ecke_note">PNG, transparent background recommended</td>
             </tr>
           </tbody>
         </table>
@@ -566,7 +615,7 @@
     </section>
 
     <footer>
-      Rechte und Ablauf: Jeder Slot wird im vereinbarten Zeitraum exklusiv vergeben. Nach Prüfung der Anfrage über das Google-Formular geht das Logo ab dem bestätigten Startdatum ohne App-Update direkt in der App live. Sämtliche Marken- und Bildrechte verbleiben beim Sponsor; illegale Inhalte, Glücksspiel oder nicht jugendfreie Werbung sind ausgeschlossen. Quelle:
+      <span data-i18n="footer_text">Terms &amp; Process: Each slot is exclusive for the agreed period. Once a request submitted via the Google Form is approved, the logo goes live in the app on the confirmed start date without an app update. All brand and image rights remain with the sponsor; illegal content, gambling, or non-family-friendly advertising is excluded. Source:</span>
       <a href="https://github.com/00Scooby/pixel-floorball-sponsors" target="_blank" rel="noopener noreferrer">00Scooby/pixel-floorball-sponsors</a>
     </footer>
   </div>
@@ -576,6 +625,9 @@
     const FORM_PREFILL_BASE = "https://docs.google.com/forms/d/e/1FAIpQLScakW6wy2azaOUlZXyvKpQb7zvJuk8hYu5rMOy_xa24n0ePOg/viewform";
     const FORM_ENTRY_SLOT = "entry.1085060813";
     const FORM_ENTRY_START = "entry.349335869";
+    const LANG_STORAGE_KEY = "pf_sponsors_lang";
+
+    const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
     const SLOT_PRICING = {
       bande_1: { m1: 25, m3: 65, m6: 120, m12: 210, minMonthly: "17.50" },
@@ -589,7 +641,218 @@
       ecke_rechts: { m1: 15, m3: 39, m6: 70, m12: 120, minMonthly: "10.00" }
     };
 
+    const SLOT_LABELS_EN = {
+      bande_1: "Top Board 1",
+      bande_2: "Top Board 2",
+      bande_3: "Top Board 3",
+      bande_4: "Top Board 4",
+      mittelkreis: "Center Circle",
+      halbfeld_links: "Half-Court Left",
+      halbfeld_rechts: "Half-Court Right",
+      ecke_links: "Corner Left",
+      ecke_rechts: "Corner Right"
+    };
+
+    const I18N = {
+      en: {
+        html_lang: "en",
+        page_title: "Pixel Floorball – Rink Board & Court Sponsoring",
+        lang_switch_aria: "Language switch",
+        subtitle: "Overview of the nine exclusive advertising slots in the virtual arena. Placements run independently of AdMob and remain visible even when players purchase the ad-free option.",
+        cta_top: "Request slot",
+        summary_free: "free",
+        summary_upcoming: "free now, reserved",
+        summary_active: "booked",
+        loading: "Loading data ...",
+        updated: (date) => `Updated: ${date}`,
+        load_error: "Load error",
+        error_fetch: (msg) => `Could not load bookings.json (${msg}).`,
+        court_title: "Court Overview",
+        court_aria: "Floorball court with nine sponsor slots",
+        court_legend: "Click any slot to jump directly to its card and schedule.",
+        short_free: "Free",
+        short_upcoming: "Reserved",
+        short_active: "Booked",
+        badge_free: "Free",
+        badge_upcoming: "Free, reserved",
+        badge_active: "Booked",
+        avail_free: "Available immediately.",
+        avail_upcoming: (gapEnd, afterChain) => `Free until ${gapEnd}. Next continuously open window from ${afterChain}.`,
+        avail_active_gap: (until, nextFree, gapEnd) => `Booked until ${until}. Available again from ${nextFree} (until ${gapEnd}).`,
+        avail_active: (until, nextFree) => `Booked until ${until}. Available again from ${nextFree}.`,
+        price_m1: (amount) => `CHF ${amount} / 1 mo`,
+        price_from: (amount) => ` · from CHF ${amount} / mo (12 mo)`,
+        current_sponsor: "Current sponsor",
+        sponsor_fallback: "Sponsor",
+        logo_alt: "Sponsor logo",
+        upcoming_label: "Upcoming bookings:",
+        cta_request: "Request slot",
+        cta_request_from: (date) => `Request from ${date}`,
+        price_title: "Launch Pricing (CHF)",
+        price_subtitle: "Pilot launch rates for Pixel Floorball – all amounts are final prices in CHF (no VAT) per slot. Existing bookings keep their agreed price until the end of the term.",
+        price_th_slot: "Slot",
+        price_th_size: "Size (px)",
+        price_th_1m: "1 month",
+        price_th_3m: "3 months",
+        price_th_6m: "6 months",
+        price_th_12m: "12 months",
+        price_th_from: "From / mo",
+        slot_mittelkreis: "Center Circle",
+        slot_halbfeld_pair: "Half-Court Left / Right",
+        slot_bande_all: "Top Boards 1–4",
+        slot_ecke_pair: "Corner Left / Right",
+        price_note: "Payment in EUR is available on request for international sponsors. Billing only takes place after the request and logo are approved. Note: The Google request form is currently in German.",
+        spec_title: "Banner & Logo Specifications",
+        spec_subtitle: "The court renders in a fixed 384x216 pixel buffer. Bold shapes, strong contrast, and avoiding soft shadows or tiny text ensure crisp readability.",
+        spec_th_area: "Area",
+        spec_th_qty: "Qty",
+        spec_th_size: "Size (px)",
+        spec_th_format: "Format & Notes",
+        spec_bande_area: "Top Boards",
+        spec_bande_note: "PNG, static on the 12 px tall top rink board",
+        spec_mittelkreis_area: "Center Circle",
+        spec_mittelkreis_note: "PNG with transparent background, circular mask (keep corners clear)",
+        spec_halbfeld_area: "Half-Court Stickers",
+        spec_halbfeld_note: "PNG, transparent background recommended",
+        spec_ecke_area: "Corner Slots",
+        spec_ecke_note: "PNG, transparent background recommended",
+        footer_text: "Terms & Process: Each slot is exclusive for the agreed period. Once a request submitted via the Google Form is approved, the logo goes live in the app on the confirmed start date without an app update. All brand and image rights remain with the sponsor; illegal content, gambling, or non-family-friendly advertising is excluded. Source:"
+      },
+      de: {
+        html_lang: "de-CH",
+        page_title: "Pixel Floorball – Banden- und Spielfeldsponsoring",
+        lang_switch_aria: "Sprachauswahl",
+        subtitle: "Übersicht der neun exklusiven Werbeflächen in der virtuellen Halle. Die Platzierungen laufen unabhängig von AdMob und bleiben auch bei gekaufter Werbefreiheit sichtbar.",
+        cta_top: "Slot anfragen",
+        summary_free: "frei",
+        summary_upcoming: "aktuell frei, reserviert",
+        summary_active: "belegt",
+        loading: "Daten werden geladen ...",
+        updated: (date) => `Stand: ${date}`,
+        load_error: "Ladefehler",
+        error_fetch: (msg) => `Die Datei bookings.json konnte nicht geladen werden (${msg}).`,
+        court_title: "Spielfeld-Übersicht",
+        court_aria: "Spielfeld mit neun Sponsoren-Slots",
+        court_legend: "Klick auf eine Fläche springt direkt zur entsprechenden Karte mit allen Terminen.",
+        short_free: "Frei",
+        short_upcoming: "Reserviert",
+        short_active: "Belegt",
+        badge_free: "Frei",
+        badge_upcoming: "Frei, reserviert",
+        badge_active: "Belegt",
+        avail_free: "Ab sofort verfügbar.",
+        avail_upcoming: (gapEnd, afterChain) => `Frei bis ${gapEnd}. Nächstes durchgehend freies Fenster ab ${afterChain}.`,
+        avail_active_gap: (until, nextFree, gapEnd) => `Belegt bis ${until}. Wieder frei ab ${nextFree} (bis ${gapEnd}).`,
+        avail_active: (until, nextFree) => `Belegt bis ${until}. Wieder frei ab ${nextFree}.`,
+        price_m1: (amount) => `CHF ${amount} / 1 Mt.`,
+        price_from: (amount) => ` · ab CHF ${amount} / Mt. (12 Mt.)`,
+        current_sponsor: "Aktueller Sponsor",
+        sponsor_fallback: "Sponsor",
+        logo_alt: "Sponsoren-Logo",
+        upcoming_label: "Vorgemerkte Buchungen:",
+        cta_request: "Slot anfragen",
+        cta_request_from: (date) => `Ab ${date} anfragen`,
+        price_title: "Einführungspreise (CHF)",
+        price_subtitle: "Pilotpreise für den Launch von Pixel Floorball – alle Beträge sind Endpreise in CHF (keine MWST) pro Slot. Bestehende Buchungen behalten ihren vereinbarten Preis bis zum Laufzeitende.",
+        price_th_slot: "Slot",
+        price_th_size: "Grösse (px)",
+        price_th_1m: "1 Monat",
+        price_th_3m: "3 Monate",
+        price_th_6m: "6 Monate",
+        price_th_12m: "12 Monate",
+        price_th_from: "Ab / Mt.",
+        slot_mittelkreis: "Mittelkreis",
+        slot_halbfeld_pair: "Halbfeld Links / Rechts",
+        slot_bande_all: "Obere Bande 1–4",
+        slot_ecke_pair: "Ecke Links / Rechts",
+        price_note: "Zahlung in EUR für internationale Sponsoren auf Anfrage. Die Abrechnung erfolgt erst nach Freigabe der Anfrage und des Logos.",
+        spec_title: "Vorgaben für Banner und Logos",
+        spec_subtitle: "Das Spielfeld läuft in einem festen 384x216-Pixelbuffer. Klare Formen, starker Kontrast und der Verzicht auf weiche Schatten oder winzige Schrift sorgen für gute Lesbarkeit.",
+        spec_th_area: "Fläche",
+        spec_th_qty: "Anzahl",
+        spec_th_size: "Grösse (px)",
+        spec_th_format: "Format und Hinweis",
+        spec_bande_area: "Obere Bande",
+        spec_bande_note: "PNG, statisch auf der 12 px hohen oberen Bande",
+        spec_mittelkreis_area: "Mittelkreis",
+        spec_mittelkreis_note: "PNG mit transparentem Hintergrund, kreisförmig maskiert (Ecken frei halten)",
+        spec_halbfeld_area: "Halbfeld-Sticker",
+        spec_halbfeld_note: "PNG, idealerweise mit transparentem Hintergrund",
+        spec_ecke_area: "Eck-Slots",
+        spec_ecke_note: "PNG, idealerweise mit transparentem Hintergrund",
+        footer_text: "Rechte und Ablauf: Jeder Slot wird im vereinbarten Zeitraum exklusiv vergeben. Nach Prüfung der Anfrage über das Google-Formular geht das Logo ab dem bestätigten Startdatum ohne App-Update direkt in der App live. Sämtliche Marken- und Bildrechte verbleiben beim Sponsor; illegale Inhalte, Glücksspiel oder nicht jugendfreie Werbung sind ausgeschlossen. Quelle:"
+      }
+    };
+
+    function detectInitialLang() {
+      try {
+        const param = new URLSearchParams(window.location.search).get("lang");
+        if (param === "en" || param === "de") return param;
+      } catch {}
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === "en" || saved === "de") return saved;
+      } catch {}
+      return "en";
+    }
+
+    let currentLang = detectInitialLang();
+    let lastData = null;
+    let lastError = null;
+
     document.getElementById("top-form-btn").href = FORM_URL;
+
+    function tr() {
+      return I18N[currentLang] || I18N.en;
+    }
+
+    function applyStaticTranslations() {
+      const t = tr();
+      document.documentElement.lang = t.html_lang;
+      document.title = t.page_title;
+
+      const langSwitch = document.querySelector(".lang-switch");
+      if (langSwitch) langSwitch.setAttribute("aria-label", t.lang_switch_aria);
+
+      const courtSvg = document.querySelector("svg.court");
+      if (courtSvg) courtSvg.setAttribute("aria-label", t.court_aria);
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.dataset.lang === currentLang;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (typeof t[key] === "string") {
+          el.textContent = t[key];
+        }
+      });
+    }
+
+    function showError(err) {
+      lastError = err;
+      const t = tr();
+      const box = document.getElementById("error-box");
+      box.hidden = false;
+      box.textContent = t.error_fetch(err.message);
+      document.getElementById("updated-label").textContent = t.load_error;
+    }
+
+    function setLanguage(lang) {
+      if (lang !== "en" && lang !== "de") return;
+      currentLang = lang;
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, lang);
+      } catch {}
+      applyStaticTranslations();
+      if (lastData) {
+        render(lastData);
+      } else if (lastError) {
+        showError(lastError);
+      }
+    }
 
     function todayIso() {
       const dt = new Date();
@@ -610,10 +873,21 @@
       ].join("-");
     }
 
-    function formatDate(iso) {
+    function formatDate(iso, lang = currentLang) {
       if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
       const [y, m, d] = iso.split("-");
+      if (lang === "en") {
+        const month = EN_MONTHS[Number(m) - 1] || m;
+        return `${d} ${month} ${y}`;
+      }
       return `${d}.${m}.${y}`;
+    }
+
+    function getSlotDisplayLabel(slotId, slot) {
+      if (currentLang === "en" && SLOT_LABELS_EN[slotId]) {
+        return SLOT_LABELS_EN[slotId];
+      }
+      return slot.label || slotId;
     }
 
     function safeHttpUrl(raw) {
@@ -633,6 +907,7 @@
         u.searchParams.set("usp", "pp_url");
         const pricing = SLOT_PRICING[slotId];
         const priceSuffix = pricing ? ` – ab CHF ${pricing.minMonthly}/Mt.` : "";
+        // Always use the German slot.label from bookings.json so Google Form prefill matches
         u.searchParams.set(FORM_ENTRY_SLOT, `${slotId} (${slot.label}, ${slot.width}x${slot.height} px${priceSuffix})`);
         if (FORM_ENTRY_START && suggestedStart) {
           u.searchParams.set(FORM_ENTRY_START, suggestedStart);
@@ -686,6 +961,7 @@
     }
 
     function colorCourtSlot(slotId, statusKey) {
+      const t = tr();
       const group = document.querySelector(`.svg-slot[data-slot="${slotId}"]`);
       if (!group) return;
       const shape = group.querySelector(".slot-shape");
@@ -693,9 +969,9 @@
       const sub = group.querySelector(".slot-sub");
 
       const palette = {
-        free: { fill: "#22c55e", text: "#052e16", short: "Frei" },
-        upcoming: { fill: "#f59e0b", text: "#1c1000", short: "Reserviert" },
-        active: { fill: "#ef4444", text: "#ffffff", short: "Belegt" }
+        free: { fill: "#22c55e", text: "#052e16", short: t.short_free },
+        upcoming: { fill: "#f59e0b", text: "#1c1000", short: t.short_upcoming },
+        active: { fill: "#ef4444", text: "#ffffff", short: t.short_active }
       }[statusKey];
 
       if (shape) shape.setAttribute("fill", palette.fill);
@@ -707,6 +983,7 @@
     }
 
     function createBookingBox(booking, labelText) {
+      const t = tr();
       const box = document.createElement("div");
       box.className = "booking-box";
 
@@ -722,10 +999,10 @@
         a.href = safeUrl;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.textContent = booking.sponsor || "Sponsor";
+        a.textContent = booking.sponsor || t.sponsor_fallback;
         sponsorLine.appendChild(a);
       } else {
-        sponsorLine.textContent = booking.sponsor || "Sponsor";
+        sponsorLine.textContent = booking.sponsor || t.sponsor_fallback;
       }
       box.appendChild(sponsorLine);
 
@@ -738,7 +1015,7 @@
         const img = document.createElement("img");
         img.className = "logo-preview";
         img.src = booking.logo;
-        img.alt = booking.sponsor || "Sponsoren-Logo";
+        img.alt = booking.sponsor || t.logo_alt;
         img.addEventListener("error", () => img.remove());
         box.appendChild(img);
       }
@@ -747,6 +1024,11 @@
     }
 
     function render(data) {
+      lastData = data;
+      lastError = null;
+      document.getElementById("error-box").hidden = true;
+
+      const t = tr();
       const today = todayIso();
       const slots = data.slots || {};
       const bookings = Array.isArray(data.bookings) ? data.bookings : [];
@@ -770,7 +1052,7 @@
         const titleWrap = document.createElement("div");
         const h3 = document.createElement("h3");
         h3.className = "slot-title";
-        h3.textContent = slot.label || slotId;
+        h3.textContent = getSlotDisplayLabel(slotId, slot);
         const meta = document.createElement("div");
         meta.className = "slot-meta";
         meta.textContent = `${slotId} · ${slot.width}x${slot.height} px`;
@@ -781,10 +1063,10 @@
         badge.className = `badge ${info.statusKey}`;
         badge.textContent =
           info.statusKey === "free"
-            ? "Frei"
+            ? t.badge_free
             : info.statusKey === "upcoming"
-              ? "Frei, reserviert"
-              : "Belegt";
+              ? t.badge_upcoming
+              : t.badge_active;
 
         head.appendChild(titleWrap);
         head.appendChild(badge);
@@ -793,14 +1075,14 @@
         const avail = document.createElement("div");
         avail.className = "availability";
         if (info.statusKey === "free") {
-          avail.textContent = "Ab sofort verfügbar.";
+          avail.textContent = t.avail_free;
         } else if (info.statusKey === "upcoming") {
-          avail.textContent = `Frei bis ${formatDate(info.nextGapEnd)}. Nächstes durchgehend freies Fenster ab ${formatDate(info.afterChain)}.`;
+          avail.textContent = t.avail_upcoming(formatDate(info.nextGapEnd), formatDate(info.afterChain));
         } else {
           const until = addDays(info.nextFreeFrom, -1);
           avail.textContent = info.nextGapEnd
-            ? `Belegt bis ${formatDate(until)}. Wieder frei ab ${formatDate(info.nextFreeFrom)} (bis ${formatDate(info.nextGapEnd)}).`
-            : `Belegt bis ${formatDate(until)}. Wieder frei ab ${formatDate(info.nextFreeFrom)}.`;
+            ? t.avail_active_gap(formatDate(until), formatDate(info.nextFreeFrom), formatDate(info.nextGapEnd))
+            : t.avail_active(formatDate(until), formatDate(info.nextFreeFrom));
         }
         card.appendChild(avail);
 
@@ -809,21 +1091,21 @@
           const priceEl = document.createElement("div");
           priceEl.className = "price-tag";
           const strong = document.createElement("strong");
-          strong.textContent = `CHF ${pricing.m1} / 1 Mt.`;
+          strong.textContent = t.price_m1(pricing.m1);
           priceEl.appendChild(strong);
-          priceEl.appendChild(document.createTextNode(` · ab CHF ${pricing.minMonthly} / Mt. (12 Mt.)`));
+          priceEl.appendChild(document.createTextNode(t.price_from(pricing.minMonthly)));
           card.appendChild(priceEl);
         }
 
         if (info.active) {
-          card.appendChild(createBookingBox(info.active, "Aktueller Sponsor"));
+          card.appendChild(createBookingBox(info.active, t.current_sponsor));
         }
 
         if (info.upcoming.length > 0) {
           const upLabel = document.createElement("div");
           upLabel.style.fontSize = "0.8rem";
           upLabel.style.color = "#9eb0cc";
-          upLabel.textContent = "Vorgemerkte Buchungen:";
+          upLabel.textContent = t.upcoming_label;
           card.appendChild(upLabel);
 
           const ul = document.createElement("ul");
@@ -844,7 +1126,7 @@
         cta.href = buildFormUrl(slotId, slot, suggested);
         cta.target = "_blank";
         cta.rel = "noopener noreferrer";
-        cta.textContent = info.statusKey === "active" ? `Ab ${formatDate(info.nextFreeFrom)} anfragen` : "Slot anfragen";
+        cta.textContent = info.statusKey === "active" ? t.cta_request_from(formatDate(info.nextFreeFrom)) : t.cta_request;
         foot.appendChild(cta);
         card.appendChild(foot);
 
@@ -854,8 +1136,12 @@
       document.getElementById("count-free").textContent = counts.free;
       document.getElementById("count-upcoming").textContent = counts.upcoming;
       document.getElementById("count-active").textContent = counts.active;
-      document.getElementById("updated-label").textContent = `Stand: ${formatDate(data.updated_at || today)}`;
+      document.getElementById("updated-label").textContent = t.updated(formatDate(data.updated_at || today));
     }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
 
     document.querySelectorAll(".svg-slot").forEach((el) => {
       el.addEventListener("click", () => {
@@ -867,18 +1153,15 @@
       });
     });
 
+    applyStaticTranslations();
+
     fetch(`./bookings.json?t=${Date.now()}`, { cache: "no-store" })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
       .then(render)
-      .catch((err) => {
-        const box = document.getElementById("error-box");
-        box.hidden = false;
-        box.textContent = `Die Datei bookings.json konnte nicht geladen werden (${err.message}).`;
-        document.getElementById("updated-label").textContent = "Ladefehler";
-      });
+      .catch(showError);
   </script>
 </body>
 </html>
