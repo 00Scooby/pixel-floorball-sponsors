@@ -1,0 +1,37 @@
+{
+  "updated_at": "2026-12-22",
+  "mode": "exclusive",
+  "slots": {
+    "bande_1": { "label": "Obere Bande 1", "width": 64, "height": 10 },
+    "bande_2": { "label": "Obere Bande 2", "width": 64, "height": 10 },
+    "bande_3": { "label": "Obere Bande 3", "width": 64, "height": 10 },
+    "bande_4": { "label": "Obere Bande 4", "width": 64, "height": 10 },
+    "mittelkreis": { "label": "Mittelkreis", "width": 52, "height": 52 },
+    "halbfeld_links": { "label": "Halbfeld Links", "width": 48, "height": 20 },
+    "halbfeld_rechts": { "label": "Halbfeld Rechts", "width": 48, "height": 20 },
+    "ecke_links": { "label": "Ecke Links", "width": 36, "height": 18 },
+    "ecke_rechts": { "label": "Ecke Rechts", "width": 36, "height": 18 }
+  },
+  "bookings": [
+    {
+      "id": "b-001",
+      "slot_id": "bande_1",
+      "sponsor": "Beispiel Verein",
+      "logo": "logos/beispiel-verein-64x10.png",
+      "url": "https://example.ch",
+      "start_date": "2027-01-01",
+      "end_date": "2027-03-31",
+      "status": "confirmed"
+    },
+    {
+      "id": "b-002",
+      "slot_id": "bande_1",
+      "sponsor": "Folge Sponsor",
+      "logo": "logos/folge-sponsor-64x10.png",
+      "url": "https://example.org",
+      "start_date": "2027-04-01",
+      "end_date": "2027-06-30",
+      "status": "confirmed"
+    }
+  ]
+}
