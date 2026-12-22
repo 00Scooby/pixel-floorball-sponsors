@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Unihockey – Banden- und Spielfeldsponsoring</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #131e33;
+      --surface-alt: #192844;
+      --border: #2a3d60;
+      --text: #eef3fb;
+      --muted: #9eb0cc;
+      --gold: #f5c542;
+      --free: #22c55e;
+      --free-bg: rgba(34, 197, 94, 0.14);
+      --upcoming: #f59e0b;
+      --upcoming-bg: rgba(245, 158, 11, 0.15);
+      --active: #ef4444;
+      --active-bg: rgba(239, 68, 68, 0.15);
+      --court: #1d5fa7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 18px 56px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 660px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #171200;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot.free { background: var(--free); }
+    .dot.upcoming { background: var(--upcoming); }
+    .dot.active { background: var(--active); }
+
+    .updated {
+      margin-left: auto;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+    }
+
+    .court-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    svg.court {
+      width: 100%;
+      min-width: 600px;
+      height: auto;
+      display: block;
+    }
+
+    .svg-slot {
+      cursor: pointer;
+      transition: opacity 0.12s ease;
+    }
+
+    .svg-slot:hover { opacity: 0.86; }
+
+    .legend {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card.highlight {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(245, 197, 66, 0.35);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .slot-title {
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    .slot-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge.free { background: var(--free-bg); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .badge.upcoming { background: var(--upcoming-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge.active { background: var(--active-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    .availability {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .booking-box {
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+    }
+
+    .booking-box a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    .booking-box a:hover { text-decoration: underline; }
+
+    .logo-preview {
+      display: block;
+      margin-top: 8px;
+      image-rendering: pixelated;
+      max-width: 100%;
+      border: 1px solid var(--border);
+      background: #0d1626;
+      padding: 4px;
+      border-radius: 4px;
+    }
+
+    .upcoming-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .card-foot {
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .card-foot .btn {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    .error-msg {
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--active-bg);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 28px;
+      line-height: 1.6;
+    }
+
+    footer a { color: #93c5fd; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Pixel Unihockey Sponsoring</h1>
+        <p class="subtitle">
+          Übersicht der neun exklusiven Werbeflächen in der virtuellen Halle. Die Platzierungen laufen unabhängig von AdMob und bleiben auch bei gekaufter Werbefreiheit sichtbar.
+        </p>
+      </div>
+      <a class="btn btn-primary" id="top-form-btn" target="_blank" rel="noopener noreferrer">Slot anfragen</a>
+    </header>
+
+    <div id="error-box" class="error-msg" hidden></div>
+
+    <div class="summary-bar">
+      <span class="pill"><span class="dot free"></span><span id="count-free">0</span> frei</span>
+      <span class="pill"><span class="dot upcoming"></span><span id="count-upcoming">0</span> aktuell frei, reserviert</span>
+      <span class="pill"><span class="dot active"></span><span id="count-active">0</span> belegt</span>
+      <span class="updated" id="updated-label">Daten werden geladen ...</span>
+    </div>
+
+    <section class="panel">
+      <h2>Spielfeld-Übersicht</h2>
+      <div class="court-wrap">
+        <svg class="court" viewBox="0 0 800 396" role="img" aria-label="Spielfeld mit neun Sponsoren-Slots">
+          <rect x="40" y="34" width="720" height="44" rx="8" fill="#132238" stroke="#314a75" stroke-width="2" />
+
+          <rect x="40" y="84" width="720" height="296" rx="34" fill="#1d5fa7" stroke="#e2eefc" stroke-width="5" />
+          <line x1="400" y1="84" x2="400" y2="380" stroke="#e2eefc" stroke-width="2.5" stroke-opacity="0.85" />
+          <circle cx="400" cy="232" r="56" fill="none" stroke="#e2eefc" stroke-width="2.5" stroke-opacity="0.9" />
+
+          <line x1="104" y1="88" x2="104" y2="376" stroke="#e2eefc" stroke-width="1.5" stroke-opacity="0.45" />
+          <rect x="104" y="180" width="66" height="104" fill="none" stroke="#e2eefc" stroke-width="2" stroke-opacity="0.8" />
+          <rect x="92" y="210" width="24" height="44" fill="none" stroke="#e2eefc" stroke-width="1.5" stroke-opacity="0.85" />
+          <rect x="78" y="212" width="16" height="40" fill="none" stroke="#ef4444" stroke-width="3" />
+
+          <line x1="696" y1="88" x2="696" y2="376" stroke="#e2eefc" stroke-width="1.5" stroke-opacity="0.45" />
+          <rect x="630" y="180" width="66" height="104" fill="none" stroke="#e2eefc" stroke-width="2" stroke-opacity="0.8" />
+          <rect x="684" y="210" width="24" height="44" fill="none" stroke="#e2eefc" stroke-width="1.5" stroke-opacity="0.85" />
+          <rect x="706" y="212" width="16" height="40" fill="none" stroke="#ef4444" stroke-width="3" />
+
+          <circle cx="264" cy="126" r="4" fill="#e2eefc" fill-opacity="0.8" />
+          <circle cx="536" cy="126" r="4" fill="#e2eefc" fill-opacity="0.8" />
+          <circle cx="176" cy="332" r="4" fill="#e2eefc" fill-opacity="0.8" />
+          <circle cx="624" cy="332" r="4" fill="#e2eefc" fill-opacity="0.8" />
+
+          <g class="svg-slot" data-slot="bande_1">
+            <text x="136" y="20" text-anchor="middle" font-size="12" fill="#cbd5e1" font-family="ui-monospace, monospace">bande_1 · 64x10</text>
+            <rect class="slot-shape" x="56" y="44" width="160" height="24" rx="4" fill="#22c55e" stroke="#0b1220" stroke-width="2" />
+            <text class="slot-label" x="136" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#052e16">Frei</text>
+          </g>
+          <g class="svg-slot" data-slot="bande_2">
+            <text x="312" y="20" text-anchor="middle" font-size="12" fill="#cbd5e1" font-family="ui-monospace, monospace">bande_2 · 64x10</text>
+            <rect class="slot-shape" x="232" y="44" width="160" height="24" rx="4" fill="#22c55e" stroke="#0b1220" stroke-width="2" />
+            <text class="slot-label" x="312" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#052e16">Frei</text>
+          </g>
+          <g class="svg-slot" data-slot="bande_3">
+            <text x="488" y="20" text-anchor="middle" font-size="12" fill="#cbd5e1" font-family="ui-monospace, monospace">bande_3 · 64x10</text>
+            <rect class="slot-shape" x="408" y="44" width="160" height="24" rx="4" fill="#22c55e" stroke="#0b1220" stroke-width="2" />
+            <text class="slot-label" x="488" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#052e16">Frei</text>
+          </g>
+          <g class="svg-slot" data-slot="bande_4">
+            <text x="664" y="20" text-anchor="middle" font-size="12" fill="#cbd5e1" font-family="ui-monospace, monospace">bande_4 · 64x10</text>
+            <rect class="slot-shape" x="584" y="44" width="160" height="24" rx="4" fill="#22c55e" stroke="#0b1220" stroke-width="2" />
+            <text class="slot-label" x="664" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#052e16">Frei</text>
+          </g>
+
+          <g class="svg-slot" data-slot="ecke_links">
+            <rect class="slot-shape" x="112" y="102" width="96" height="48" rx="6" fill="#22c55e" stroke="#0b1220" stroke-width="2" />
+            <text class="slot-label" x="160" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#052e16">ecke_links</text>
+            <text class="slot-sub" x="160" y="139" text-anchor="middle" font-size="10" fill="#052e16">36x18 px</text>
+          </g>
+          <g class="svg-slot" data-slot="ecke_rechts">
+            <rect class="slot-shape" x="592" y="102" width="96" height="48" rx="6" fill="#22c55e" stroke="#0b1220" stroke-width="2" />
+            <text class="slot-label" x="640" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#052e16">ecke_rechts</text>
+            <text class="slot-sub" x="640" y="139" text-anchor="middle" font-size="10" fill="#052e16">36x18 px</text>
+          </g>
+          <g class="svg-slot" data-slot="halbfeld_links">
+            <rect class="slot-shape" x="197" y="206" width="120" height="52" rx="6" fill="#22c55e" stroke="#0b1220" stroke-width="2" />
+            <text class="slot-label" x="257" y="229" text-anchor="middle" font-size="12" font-weight="700" fill="#052e16">halbfeld_links</text>
+            <text class="slot-sub" x="257" y="246" text-anchor="middle" font-size="10" fill="#052e16">48x20 px</text>
+          </g>
+          <g class="svg-slot" data-slot="halbfeld_rechts">
+            <rect class="slot-shape" x="483" y="206" width="120" height="52" rx="6" fill="#22c55e" stroke="#0b1220" stroke-width="2" />
+            <text class="slot-label" x="543" y="229" text-anchor="middle" font-size="12" font-weight="700" fill="#052e16">halbfeld_rechts</text>
+            <text class="slot-sub" x="543" y="246" text-anchor="middle" font-size="10" fill="#052e16">48x20 px</text>
+          </g>
+          <g class="svg-slot" data-slot="mittelkreis">
+            <circle class="slot-shape" cx="400" cy="232" r="49" fill="#22c55e" stroke="#0b1220" stroke-width="2" />
+            <text class="slot-label" x="400" y="229" text-anchor="middle" font-size="12" font-weight="700" fill="#052e16">mittelkreis</text>
+            <text class="slot-sub" x="400" y="246" text-anchor="middle" font-size="10" fill="#052e16">52x52 px</text>
+          </g>
+        </svg>
+      </div>
+      <div class="legend">Klick auf eine Fläche springt direkt zur entsprechenden Karte mit allen Terminen.</div>
+    </section>
+
+    <section class="grid" id="slots-grid"></section>
+
+    <section class="panel">
+      <h2>Vorgaben für Banner und Logos</h2>
+      <p class="subtitle" style="margin-bottom: 12px;">
+        Das Spielfeld läuft in einem festen 384x216-Pixelbuffer. Klare Formen, starker Kontrast und der Verzicht auf weiche Schatten oder winzige Schrift sorgen für gute Lesbarkeit.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fläche</th>
+              <th>Anzahl</th>
+              <th>Grösse (px)</th>
+              <th>Format und Hinweis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Obere Bande</td>
+              <td>4</td>
+              <td>64 x 10</td>
+              <td>PNG, statisch auf der 12 px hohen oberen Bande</td>
+            </tr>
+            <tr>
+              <td>Mittelkreis</td>
+              <td>1</td>
+              <td>52 x 52</td>
+              <td>PNG mit transparentem Hintergrund, kreisförmig maskiert (Ecken frei halten)</td>
+            </tr>
+            <tr>
+              <td>Halbfeld-Sticker</td>
+              <td>2</td>
+              <td>48 x 20</td>
+              <td>PNG, idealerweise mit transparentem Hintergrund</td>
+            </tr>
+            <tr>
+              <td>Eck-Slots</td>
+              <td>2</td>
+              <td>36 x 18</td>
+              <td>PNG, idealerweise mit transparentem Hintergrund</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Rechte und Ablauf: Jeder Slot wird im vereinbarten Zeitraum exklusiv vergeben. Nach Prüfung der Anfrage über das Google-Formular geht das Logo ab dem bestätigten Startdatum ohne App-Update direkt in der App live. Sämtliche Marken- und Bildrechte verbleiben beim Sponsor; illegale Inhalte, Glücksspiel oder nicht jugendfreie Werbung sind ausgeschlossen. Quelle:
+      <a href="https://github.com/00Scooby/pixel-floorball-sponsors" target="_blank" rel="noopener noreferrer">00Scooby/pixel-floorball-sponsors</a>
+    </footer>
+  </div>
+
+  <script>
+    const FORM_URL = "https://forms.gle/6KWjs1k5W4M53HPC9";
+    const FORM_PREFILL_BASE = "https://docs.google.com/forms/d/e/1FAIpQLScakW6wy2azaOUlZXyvKpQb7zvJuk8hYu5rMOy_xa24n0ePOg/viewform";
+    const FORM_ENTRY_SLOT = "entry.1085060813";
+    const FORM_ENTRY_START = "entry.349335869";
+
+    document.getElementById("top-form-btn").href = FORM_URL;
+
+    function todayIso() {
+      const dt = new Date();
+      return [
+        dt.getFullYear(),
+        String(dt.getMonth() + 1).padStart(2, "0"),
+        String(dt.getDate()).padStart(2, "0")
+      ].join("-");
+    }
+
+    function addDays(iso, delta) {
+      const [y, m, d] = iso.split("-").map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      return [
+        dt.getFullYear(),
+        String(dt.getMonth() + 1).padStart(2, "0"),
+        String(dt.getDate()).padStart(2, "0")
+      ].join("-");
+    }
+
+    function formatDate(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
+      const [y, m, d] = iso.split("-");
+      return `${d}.${m}.${y}`;
+    }
+
+    function safeHttpUrl(raw) {
+      if (!raw || typeof raw !== "string") return null;
+      try {
+        const u = new URL(raw);
+        return u.protocol === "https:" || u.protocol === "http:" ? u.toString() : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function buildFormUrl(slotId, slot, suggestedStart) {
+      if (!FORM_PREFILL_BASE || !FORM_ENTRY_SLOT) return FORM_URL;
+      try {
+        const u = new URL(FORM_PREFILL_BASE);
+        u.searchParams.set("usp", "pp_url");
+        u.searchParams.set(FORM_ENTRY_SLOT, `${slotId} (${slot.label}, ${slot.width}x${slot.height} px)`);
+        if (FORM_ENTRY_START && suggestedStart) {
+          u.searchParams.set(FORM_ENTRY_START, suggestedStart);
+        }
+        return u.toString();
+      } catch {
+        return FORM_URL;
+      }
+    }
+
+    function evaluateSlot(slotId, bookings, today) {
+      const confirmed = bookings
+        .filter((b) => b.slot_id === slotId && b.status === "confirmed" && b.start_date && b.end_date)
+        .sort((a, b) => a.start_date.localeCompare(b.start_date));
+
+      const active = confirmed.find((b) => b.start_date <= today && b.end_date >= today) || null;
+      const upcoming = confirmed.filter((b) => b.start_date > today);
+      const relevant = confirmed.filter((b) => b.end_date >= today);
+
+      let nextFreeFrom = today;
+      let nextGapEnd = null;
+      for (const b of relevant) {
+        if (b.start_date <= nextFreeFrom) {
+          const after = addDays(b.end_date, 1);
+          if (after > nextFreeFrom) nextFreeFrom = after;
+        } else {
+          nextGapEnd = addDays(b.start_date, -1);
+          break;
+        }
+      }
+
+      let afterChain = active
+        ? addDays(active.end_date, 1)
+        : (upcoming.length > 0 ? addDays(upcoming[0].end_date, 1) : today);
+
+      for (const b of relevant) {
+        if (!active && upcoming.length > 0 && b.start_date < upcoming[0].start_date) continue;
+        if (b.start_date <= afterChain) {
+          const after = addDays(b.end_date, 1);
+          if (after > afterChain) afterChain = after;
+        } else {
+          break;
+        }
+      }
+
+      let statusKey = "free";
+      if (active) statusKey = "active";
+      else if (upcoming.length > 0) statusKey = "upcoming";
+
+      return { active, upcoming, nextFreeFrom, nextGapEnd, afterChain, statusKey };
+    }
+
+    function colorCourtSlot(slotId, statusKey) {
+      const group = document.querySelector(`.svg-slot[data-slot="${slotId}"]`);
+      if (!group) return;
+      const shape = group.querySelector(".slot-shape");
+      const label = group.querySelector(".slot-label");
+      const sub = group.querySelector(".slot-sub");
+
+      const palette = {
+        free: { fill: "#22c55e", text: "#052e16", short: "Frei" },
+        upcoming: { fill: "#f59e0b", text: "#1c1000", short: "Reserviert" },
+        active: { fill: "#ef4444", text: "#ffffff", short: "Belegt" }
+      }[statusKey];
+
+      if (shape) shape.setAttribute("fill", palette.fill);
+      if (label) {
+        label.setAttribute("fill", palette.text);
+        if (slotId.startsWith("bande_")) label.textContent = palette.short;
+      }
+      if (sub) sub.setAttribute("fill", palette.text);
+    }
+
+    function createBookingBox(booking, labelText) {
+      const box = document.createElement("div");
+      box.className = "booking-box";
+
+      const title = document.createElement("div");
+      title.style.fontWeight = "600";
+      title.textContent = labelText;
+      box.appendChild(title);
+
+      const sponsorLine = document.createElement("div");
+      const safeUrl = safeHttpUrl(booking.url);
+      if (safeUrl) {
+        const a = document.createElement("a");
+        a.href = safeUrl;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = booking.sponsor || "Sponsor";
+        sponsorLine.appendChild(a);
+      } else {
+        sponsorLine.textContent = booking.sponsor || "Sponsor";
+      }
+      box.appendChild(sponsorLine);
+
+      const dates = document.createElement("div");
+      dates.style.color = "#9eb0cc";
+      dates.textContent = `${formatDate(booking.start_date)} – ${formatDate(booking.end_date)}`;
+      box.appendChild(dates);
+
+      if (booking.logo && typeof booking.logo === "string" && !booking.logo.startsWith("javascript:")) {
+        const img = document.createElement("img");
+        img.className = "logo-preview";
+        img.src = booking.logo;
+        img.alt = booking.sponsor || "Sponsoren-Logo";
+        img.addEventListener("error", () => img.remove());
+        box.appendChild(img);
+      }
+
+      return box;
+    }
+
+    function render(data) {
+      const today = todayIso();
+      const slots = data.slots || {};
+      const bookings = Array.isArray(data.bookings) ? data.bookings : [];
+      const grid = document.getElementById("slots-grid");
+      grid.textContent = "";
+
+      const counts = { free: 0, upcoming: 0, active: 0 };
+
+      Object.entries(slots).forEach(([slotId, slot]) => {
+        const info = evaluateSlot(slotId, bookings, today);
+        counts[info.statusKey] += 1;
+        colorCourtSlot(slotId, info.statusKey);
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.id = `card-${slotId}`;
+
+        const head = document.createElement("div");
+        head.className = "card-head";
+
+        const titleWrap = document.createElement("div");
+        const h3 = document.createElement("h3");
+        h3.className = "slot-title";
+        h3.textContent = slot.label || slotId;
+        const meta = document.createElement("div");
+        meta.className = "slot-meta";
+        meta.textContent = `${slotId} · ${slot.width}x${slot.height} px`;
+        titleWrap.appendChild(h3);
+        titleWrap.appendChild(meta);
+
+        const badge = document.createElement("span");
+        badge.className = `badge ${info.statusKey}`;
+        badge.textContent =
+          info.statusKey === "free"
+            ? "Frei"
+            : info.statusKey === "upcoming"
+              ? "Frei, reserviert"
+              : "Belegt";
+
+        head.appendChild(titleWrap);
+        head.appendChild(badge);
+        card.appendChild(head);
+
+        const avail = document.createElement("div");
+        avail.className = "availability";
+        if (info.statusKey === "free") {
+          avail.textContent = "Ab sofort verfügbar.";
+        } else if (info.statusKey === "upcoming") {
+          avail.textContent = `Frei bis ${formatDate(info.nextGapEnd)}. Nächstes durchgehend freies Fenster ab ${formatDate(info.afterChain)}.`;
+        } else {
+          const until = addDays(info.nextFreeFrom, -1);
+          avail.textContent = info.nextGapEnd
+            ? `Belegt bis ${formatDate(until)}. Wieder frei ab ${formatDate(info.nextFreeFrom)} (bis ${formatDate(info.nextGapEnd)}).`
+            : `Belegt bis ${formatDate(until)}. Wieder frei ab ${formatDate(info.nextFreeFrom)}.`;
+        }
+        card.appendChild(avail);
+
+        if (info.active) {
+          card.appendChild(createBookingBox(info.active, "Aktueller Sponsor"));
+        }
+
+        if (info.upcoming.length > 0) {
+          const upLabel = document.createElement("div");
+          upLabel.style.fontSize = "0.8rem";
+          upLabel.style.color = "#9eb0cc";
+          upLabel.textContent = "Vorgemerkte Buchungen:";
+          card.appendChild(upLabel);
+
+          const ul = document.createElement("ul");
+          ul.className = "upcoming-list";
+          info.upcoming.forEach((b) => {
+            const li = document.createElement("li");
+            li.textContent = `${formatDate(b.start_date)} – ${formatDate(b.end_date)}: ${b.sponsor}`;
+            ul.appendChild(li);
+          });
+          card.appendChild(ul);
+        }
+
+        const foot = document.createElement("div");
+        foot.className = "card-foot";
+        const cta = document.createElement("a");
+        cta.className = info.statusKey === "active" ? "btn btn-secondary" : "btn btn-primary";
+        const suggested = info.statusKey === "active" ? info.nextFreeFrom : today;
+        cta.href = buildFormUrl(slotId, slot, suggested);
+        cta.target = "_blank";
+        cta.rel = "noopener noreferrer";
+        cta.textContent = info.statusKey === "active" ? `Ab ${formatDate(info.nextFreeFrom)} anfragen` : "Slot anfragen";
+        foot.appendChild(cta);
+        card.appendChild(foot);
+
+        grid.appendChild(card);
+      });
+
+      document.getElementById("count-free").textContent = counts.free;
+      document.getElementById("count-upcoming").textContent = counts.upcoming;
+      document.getElementById("count-active").textContent = counts.active;
+      document.getElementById("updated-label").textContent = `Stand: ${formatDate(data.updated_at || today)}`;
+    }
+
+    document.querySelectorAll(".svg-slot").forEach((el) => {
+      el.addEventListener("click", () => {
+        const card = document.getElementById(`card-${el.dataset.slot}`);
+        if (!card) return;
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("highlight");
+        setTimeout(() => card.classList.remove("highlight"), 1400);
+      });
+    });
+
+    fetch(`./bookings.json?t=${Date.now()}`, { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(render)
+      .catch((err) => {
+        const box = document.getElementById("error-box");
+        box.hidden = false;
+        box.textContent = `Die Datei bookings.json konnte nicht geladen werden (${err.message}).`;
+        document.getElementById("updated-label").textContent = "Ladefehler";
+      });
+  </script>
+</body>
+</html>
