@@ -1,0 +1,176 @@
+name: Build sponsors.json
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'bookings.json'
+      - 'logos/**'
+      - '.github/workflows/build-sponsors.yml'
+  schedule:
+    - cron: '15 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate sponsors.json and STATUS.md
+        run: |
+          python3 - <<'EOF'
+          import datetime
+          import json
+          import struct
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          BASE_URL = "https://00scooby.github.io/pixel-floorball-sponsors/"
+          TODAY = datetime.datetime.now(ZoneInfo("Europe/Zurich")).date()
+          TODAY_ISO = TODAY.isoformat()
+
+          data = json.loads(Path("bookings.json").read_text(encoding="utf-8"))
+          slots = data.get("slots", {})
+          bookings = data.get("bookings", [])
+
+          def parse_date(val):
+              if not val or not isinstance(val, str):
+                  return None
+              try:
+                  return datetime.date.fromisoformat(val.strip())
+              except ValueError:
+                  return None
+
+          def read_png_size(path_str):
+              p = Path(path_str)
+              if not p.is_file():
+                  return None, f"Datei fehlt: {path_str}"
+              raw = p.read_bytes()
+              if len(raw) < 24 or raw[:8] != b"\x89PNG\r\n\x1a\n" or raw[12:16] != b"IHDR":
+                  return None, f"Kein gültiges PNG: {path_str}"
+              return struct.unpack(">II", raw[16:24]), None
+
+          warnings = []
+          active_slots = {}
+          expiring = []
+          status_rows = []
+
+          for slot_id, meta in slots.items():
+              req_w = meta.get("width")
+              req_h = meta.get("height")
+              label = meta.get("label", slot_id)
+              slot_bookings = [
+                  b for b in bookings
+                  if b.get("slot_id") == slot_id and b.get("status") == "confirmed"
+              ]
+              slot_bookings.sort(key=lambda b: b.get("start_date", ""))
+
+              active_booking = None
+              upcoming = []
+
+              for b in slot_bookings:
+                  s_dt = parse_date(b.get("start_date"))
+                  e_dt = parse_date(b.get("end_date"))
+                  bid = b.get("id", "ohne-id")
+                  if not s_dt or not e_dt or e_dt < s_dt:
+                      warnings.append(f"Ungültiges Datum in Buchung '{bid}' ({slot_id}).")
+                      continue
+
+                  logo = (b.get("logo") or "").strip()
+                  if logo and not logo.startswith(("http://", "https://")):
+                      size, err = read_png_size(logo)
+                      if err:
+                          warnings.append(f"Slot {slot_id} ({bid}): {err}")
+                      elif req_w and req_h and size != (req_w, req_h):
+                          warnings.append(
+                              f"Slot {slot_id} ({bid}): PNG ist {size[0]}x{size[1]} px, erwartet {req_w}x{req_h} px."
+                          )
+
+                  if s_dt <= TODAY <= e_dt:
+                      if active_booking is not None:
+                          warnings.append(f"Überlappung in Slot {slot_id}: '{active_booking.get('id')}' und '{bid}'.")
+                      else:
+                          active_booking = b
+                          days_left = (e_dt - TODAY).days
+                          if 0 <= days_left <= 14:
+                              expiring.append((slot_id, b, days_left))
+                  elif s_dt > TODAY:
+                      upcoming.append(b)
+
+              if active_booking:
+                  logo = (active_booking.get("logo") or "").strip()
+                  if logo.startswith(("http://", "https://")):
+                      logo_url = logo
+                  elif logo:
+                      logo_url = BASE_URL + logo.lstrip("/")
+                  else:
+                      logo_url = ""
+                  active_slots[slot_id] = {
+                      "id": active_booking.get("id", ""),
+                      "sponsor": active_booking.get("sponsor", ""),
+                      "logo_url": logo_url,
+                      "click_url": (active_booking.get("url") or "").strip(),
+                      "width": req_w,
+                      "height": req_h,
+                      "start_date": active_booking.get("start_date", ""),
+                      "end_date": active_booking.get("end_date", ""),
+                  }
+                  state = f"Belegt ({active_booking.get('sponsor', '')}, bis {active_booking.get('end_date', '')})"
+              elif upcoming:
+                  nxt = upcoming[0]
+                  state = f"Frei (reserviert ab {nxt.get('start_date', '')}: {nxt.get('sponsor', '')})"
+              else:
+                  state = "Frei"
+
+              status_rows.append(f"| `{slot_id}` | {label} | {req_w}x{req_h} px | {state} |")
+
+          sponsors_out = {
+              "updated_at": TODAY_ISO,
+              "base_url": BASE_URL,
+              "slots": active_slots,
+          }
+          Path("sponsors.json").write_text(
+              json.dumps(sponsors_out, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+
+          md_lines = [
+              "# Sponsoring-Status",
+              "",
+              f"Stand: {TODAY_ISO} (Europe/Zurich)",
+              "",
+              "| Slot | Fläche | Masse | Status |",
+              "| :--- | :--- | :--- | :--- |",
+              *status_rows,
+          ]
+          if warnings:
+              md_lines += ["", "## Hinweise", ""] + [f"- {w}" for w in warnings]
+          if expiring:
+              md_lines += ["", "## Bald ablaufend (nächste 14 Tage)", ""]
+              for slot_id, b, days_left in expiring:
+                  md_lines.append(
+                      f"- `{slot_id}`: {b.get('sponsor', '')} (`{b.get('id', '')}`) läuft in {days_left} Tagen ab ({b.get('end_date', '')})."
+                  )
+
+          Path("STATUS.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+
+          for w in warnings:
+              print(f"::warning::{w}")
+          EOF
+
+      - name: Commit and push updated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sponsors.json STATUS.md
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+          else
+            git commit -m "chore: update sponsors.json and STATUS.md"
+            git push
+          fi
