@@ -565,7 +565,7 @@
         </table>
       </div>
       <p class="panel-note" data-i18n="price_note">
-        Payment in EUR is available on request for international sponsors. Billing only takes place after the request and logo are approved. Note: The Google request form is currently in German.
+        Payment in EUR is available on request for international sponsors. Billing only takes place after the request and logo are approved.
       </p>
     </section>
 
@@ -623,8 +623,21 @@
   <script>
     const FORM_URL = "https://forms.gle/6KWjs1k5W4M53HPC9";
     const FORM_PREFILL_BASE = "https://docs.google.com/forms/d/e/1FAIpQLScakW6wy2azaOUlZXyvKpQb7zvJuk8hYu5rMOy_xa24n0ePOg/viewform";
-    const FORM_ENTRY_SLOT = "entry.1085060813";
-    const FORM_ENTRY_START = "entry.349335869";
+    const FORM_ENTRY_LANG = "entry.1927662368";
+    const FORM_PREFILL = {
+      en: {
+        langValue: "English",
+        entrySlot: "entry.1443419525",
+        entryStart: "entry.946866285",
+        priceSuffix: (min) => ` – from CHF ${min}/mo`
+      },
+      de: {
+        langValue: "Deutsch",
+        entrySlot: "entry.1085060813",
+        entryStart: "entry.349335869",
+        priceSuffix: (min) => ` – ab CHF ${min}/Mt.`
+      }
+    };
     const LANG_STORAGE_KEY = "pf_sponsors_lang";
 
     const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -701,7 +714,7 @@
         slot_halbfeld_pair: "Half-Court Left / Right",
         slot_bande_all: "Top Boards 1–4",
         slot_ecke_pair: "Corner Left / Right",
-        price_note: "Payment in EUR is available on request for international sponsors. Billing only takes place after the request and logo are approved. Note: The Google request form is currently in German.",
+        price_note: "Payment in EUR is available on request for international sponsors. Billing only takes place after the request and logo are approved.",
         spec_title: "Banner & Logo Specifications",
         spec_subtitle: "The court renders in a fixed 384x216 pixel buffer. Bold shapes, strong contrast, and avoiding soft shadows or tiny text ensure crisp readability.",
         spec_th_area: "Area",
@@ -800,8 +813,6 @@
     let lastData = null;
     let lastError = null;
 
-    document.getElementById("top-form-btn").href = FORM_URL;
-
     function tr() {
       return I18N[currentLang] || I18N.en;
     }
@@ -829,6 +840,9 @@
           el.textContent = t[key];
         }
       });
+
+      const topBtn = document.getElementById("top-form-btn");
+      if (topBtn) topBtn.href = buildTopFormUrl();
     }
 
     function showError(err) {
@@ -900,17 +914,38 @@
       }
     }
 
-    function buildFormUrl(slotId, slot, suggestedStart) {
-      if (!FORM_PREFILL_BASE || !FORM_ENTRY_SLOT) return FORM_URL;
+    function buildTopFormUrl() {
+      if (!FORM_PREFILL_BASE || !FORM_ENTRY_LANG) return FORM_URL;
+      const cfg = FORM_PREFILL[currentLang] || FORM_PREFILL.en;
       try {
         const u = new URL(FORM_PREFILL_BASE);
         u.searchParams.set("usp", "pp_url");
+        u.searchParams.set(FORM_ENTRY_LANG, cfg.langValue);
+        return u.toString();
+      } catch {
+        return FORM_URL;
+      }
+    }
+
+    function buildFormUrl(slotId, slot, suggestedStart) {
+      if (!FORM_PREFILL_BASE) return FORM_URL;
+      const cfg = FORM_PREFILL[currentLang] || FORM_PREFILL.en;
+      try {
+        const u = new URL(FORM_PREFILL_BASE);
+        u.searchParams.set("usp", "pp_url");
+        if (FORM_ENTRY_LANG) {
+          u.searchParams.set(FORM_ENTRY_LANG, cfg.langValue);
+        }
         const pricing = SLOT_PRICING[slotId];
-        const priceSuffix = pricing ? ` – ab CHF ${pricing.minMonthly}/Mt.` : "";
-        // Always use the German slot.label from bookings.json so Google Form prefill matches
-        u.searchParams.set(FORM_ENTRY_SLOT, `${slotId} (${slot.label}, ${slot.width}x${slot.height} px${priceSuffix})`);
-        if (FORM_ENTRY_START && suggestedStart) {
-          u.searchParams.set(FORM_ENTRY_START, suggestedStart);
+        const label = currentLang === "en"
+          ? (SLOT_LABELS_EN[slotId] || slot.label || slotId)
+          : (slot.label || slotId);
+        const priceSuffix = pricing ? cfg.priceSuffix(pricing.minMonthly) : "";
+        if (cfg.entrySlot) {
+          u.searchParams.set(cfg.entrySlot, `${slotId} (${label}, ${slot.width}x${slot.height} px${priceSuffix})`);
+        }
+        if (cfg.entryStart && suggestedStart) {
+          u.searchParams.set(cfg.entryStart, suggestedStart);
         }
         return u.toString();
       } catch {
