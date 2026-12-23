@@ -9,7 +9,7 @@ Sponsor slot specs, live availability page and `sponsors.json` for **Pixel Floor
 ## English
 
 - **Availability & Overview:** https://00scooby.github.io/pixel-floorball-sponsors/
-- **Sponsoring Request:** https://forms.gle/6KWjs1k5W4M53HPC9 *(Google Form, currently in German)*
+- **Sponsoring Request:** https://forms.gle/6KWjs1k5W4M53HPC9 *(EN / DE)*
 
 ### Slots & Specs
 
