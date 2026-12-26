@@ -1,6 +1,6 @@
 # Sponsoring-Status
 
-Stand: 2026-12-25 (Europe/Zurich)
+Stand: 2026-12-26 (Europe/Zurich)
 
 | Slot | Fläche | Masse | Status |
 | :--- | :--- | :--- | :--- |
