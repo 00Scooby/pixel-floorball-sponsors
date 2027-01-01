@@ -1,10 +1,10 @@
 # Sponsoring-Status
 
-Stand: 2026-12-31 (Europe/Zurich)
+Stand: 2027-01-01 (Europe/Zurich)
 
 | Slot | Fläche | Masse | Status |
 | :--- | :--- | :--- | :--- |
-| `bande_1` | Obere Bande 1 | 64x10 px | Frei (reserviert ab 2027-01-01: Beispiel Verein) |
+| `bande_1` | Obere Bande 1 | 64x10 px | Belegt (Beispiel Verein, bis 2027-03-31) |
 | `bande_2` | Obere Bande 2 | 64x10 px | Frei |
 | `bande_3` | Obere Bande 3 | 64x10 px | Frei |
 | `bande_4` | Obere Bande 4 | 64x10 px | Frei |

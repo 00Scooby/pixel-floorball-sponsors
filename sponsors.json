@@ -1,7 +1,17 @@
 {
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "base_url": "https://00scooby.github.io/pixel-floorball-sponsors/",
   "slots": {
+    "bande_1": {
+      "id": "b-001",
+      "sponsor": "Beispiel Verein",
+      "logo_url": "https://00scooby.github.io/pixel-floorball-sponsors/logos/beispiel-verein-64x10.png",
+      "click_url": "https://example.ch",
+      "width": 64,
+      "height": 10,
+      "start_date": "2027-01-01",
+      "end_date": "2027-03-31"
+    },
     "mittelkreis": {
       "id": "b-test-nd",
       "sponsor": "Nintendoc (Test)",
